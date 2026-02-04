@@ -1,0 +1,5 @@
+window.APP_CONFIG = {
+    API_BASE_URL: "http://192.168.1.50:8033", // IP DU SERVEUR
+    RECORD_TIME_MS: 4000,
+    DEFAULT_SESSION: "carolle"
+};

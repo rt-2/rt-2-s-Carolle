@@ -1,4 +1,7 @@
 
+const API = window.APP_CONFIG.API_BASE_URL;
+
+
 async function talk(session) {
   const rec = await navigator.mediaDevices.getUserMedia({ audio: true });
   const mr = new MediaRecorder(rec);
@@ -13,10 +16,10 @@ async function talk(session) {
       const fd = new FormData();
       fd.append("file", blob, "a.webm");
 
-      const stt = await fetch("http://localhost:8000/stt", { method: "POST", body: fd });
+      const stt = await fetch(`${API}/stt`, { method: "POST", body: fd });
       const { text } = await stt.json();
 
-      const chat = await fetch("http://localhost:8000/chat", {
+      const chat = await fetch(`${API}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session, text })
