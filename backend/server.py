@@ -9,7 +9,12 @@ load_dotenv()  # charge .env
 app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://carolle.net",
+        "https://carolle.net:443",
+        "https://carolle.net/test",
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
